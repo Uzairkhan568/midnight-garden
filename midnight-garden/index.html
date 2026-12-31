@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+
+    <title>Midnight Garden ❤️</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <main id="garden">
+
+        <div class="night-sky">
+            <div class="moon"></div>
+            <div id="stars"></div>
+            <div id="fireflies"></div>
+        </div>
+
+        <!-- Sakura trees -->
+
+        <div class="sakura-tree tree-left">
+            <img src="./assets/sakura-tree.svg" alt="">
+        </div>
+
+        <div class="sakura-tree tree-right">
+            <img src="./assets/sakura-tree.svg" alt="">
+        </div>
+
+        <div id="petals"></div>
+
+        <!-- Welcome screen -->
+
+        <section class="welcome" id="welcome">
+
+            <p class="subtitle">A little something for you</p>
+
+            <h1>Midnight Garden</h1>
+
+            <p class="message">
+                Hey Babe, I made a little universe just for you.
+            </p>
+
+            <button id="enterGarden">
+                Enter My Garden ✨
+            </button>
+
+        </section>
+
+        <!-- Flower garden -->
+
+        <section class="garden-scene" id="gardenScene" hidden>
+
+            <div class="garden-heading">
+
+                <p class="subtitle">A garden made with love</p>
+
+                <h2>Eight Little Secrets</h2>
+
+                <p>
+                    Each flower holds something I want you to know, Babe.
+                </p>
+
+                <span id="flowerCounter">
+                    0 of 8 flowers discovered
+                </span>
+
+            </div>
+
+            <div class="flower-field" id="flowerField">
+                <!-- Flowers generated through JavaScript -->
+            </div>
+
+        </section>
+
+        <!-- FINAL CINEMATIC REVEAL -->
+        <!-- IMPORTANT: This is outside gardenScene -->
+
+        <div class="final-note" id="finalNote" hidden>
+
+            <!-- Heart reveal -->
+
+            <div class="heart-reveal" id="heartReveal">
+
+                <p class="heart-intro">
+                    One last thing, Babe...
+                </p>
+
+                <button
+                    class="final-heart-button"
+                    id="finalHeart"
+                    aria-label="Open your final surprise">
+
+                    ❤️
+
+                </button>
+
+                <p class="heart-hint">
+                    There's something I want you to know.
+                </p>
+
+                <p class="heart-instruction">
+                    Tap the heart
+                </p>
+
+            </div>
+
+            <!-- Final letter -->
+
+            <div class="final-letter" id="finalLetter" hidden>
+
+                <p class="final-subtitle">
+                    A letter from my heart
+                </p>
+
+                <h2>For My Babe</h2>
+
+                <div class="letter-content">
+
+                    <p>Hey Babe,</p>
+
+                    <p>
+                        So, you found all eight flowers.
+                        I hope you enjoyed wandering around this
+                        little garden I made for you.
+                    </p>
+
+                    <p>
+                        I know this is just a little website made
+                        with some code, flowers and a lot of thought,
+                        but every little detail was put here
+                        with you in mind.
+                    </p>
+
+                    <p>
+                        I wish I could put into words how happy
+                        the thought of you makes me.
+                        You have become someone I genuinely look
+                        forward to talking to, laughing with
+                        and knowing a little more every day.
+                    </p>
+
+                    <p>
+                        I don't want to promise you a perfect story.
+                        I'd rather give you something real:
+                        patience, honesty, laughter, respect
+                        and a heart that genuinely wants
+                        to make you happy.
+                    </p>
+
+                    <p>
+                        And whenever you come across a beautiful
+                        flower or look up at a starry night,
+                        I hope this little garden reminds you
+                        that someone out there is smiling
+                        because you exist.
+                    </p>
+
+                    <p class="letter-signature">
+                        Made with love,<br>
+                        Your Uzair ❤️
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Message popup -->
+
+        <div class="message-overlay" id="messageOverlay" hidden>
+
+            <div class="message-card">
+
+                <button
+                    class="close-message"
+                    id="closeMessage"
+                    aria-label="Close message">
+
+                    ×
+
+                </button>
+
+                <span class="message-flower" id="messageFlower">
+                    🌸
+                </span>
+
+                <h2 id="messageTitle">
+                    A little secret
+                </h2>
+
+                <p id="messageText"></p>
+
+                <button id="nextMessage">
+                    Back to the garden ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="./js/script.js"></script>
+
+</body>
+</html>
