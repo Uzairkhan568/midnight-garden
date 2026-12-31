@@ -1,0 +1,129 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 500 700">
+
+<defs>
+
+    <!-- Tree bark texture -->
+    <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#100c16"/>
+        <stop offset=".3" stop-color="#39232d"/>
+        <stop offset=".55" stop-color="#76505a"/>
+        <stop offset=".8" stop-color="#33202b"/>
+        <stop offset="1" stop-color="#100c16"/>
+    </linearGradient>
+
+    <!-- Blossom colours -->
+    <radialGradient id="flower">
+        <stop offset="0" stop-color="#fff5f7"/>
+        <stop offset=".4" stop-color="#ffd1e3"/>
+        <stop offset="1" stop-color="#d875a5"/>
+    </radialGradient>
+
+    <!-- Individual cherry blossom -->
+    <g id="blossom">
+        <ellipse cx="0" cy="-7" rx="5" ry="9" fill="url(#flower)"/>
+        <ellipse cx="0" cy="-7" rx="5" ry="9"
+                 transform="rotate(72)" fill="url(#flower)"/>
+        <ellipse cx="0" cy="-7" rx="5" ry="9"
+                 transform="rotate(144)" fill="url(#flower)"/>
+        <ellipse cx="0" cy="-7" rx="5" ry="9"
+                 transform="rotate(216)" fill="url(#flower)"/>
+        <ellipse cx="0" cy="-7" rx="5" ry="9"
+                 transform="rotate(288)" fill="url(#flower)"/>
+        <circle r="2.5" fill="#f4c16e"/>
+    </g>
+
+    <!-- Small flower clusters -->
+    <g id="cluster">
+        <use href="#blossom" x="0" y="0"/>
+        <use href="#blossom" x="18" y="8" transform="scale(.8)"/>
+        <use href="#blossom" x="-15" y="12" transform="scale(.75)"/>
+        <use href="#blossom" x="8" y="-18" transform="scale(.7)"/>
+        <use href="#blossom" x="-20" y="-15" transform="scale(.65)"/>
+    </g>
+
+</defs>
+
+<!-- Main trunk -->
+<path d="
+M215 710
+C190 610 195 525 215 440
+C230 370 180 320 130 275
+C95 245 60 215 5 200"
+fill="none"
+stroke="url(#bark)"
+stroke-width="42"
+stroke-linecap="round"/>
+
+<!-- Upper right branch -->
+<path d="
+M210 465
+C260 395 320 350 380 325
+C425 305 460 270 510 220"
+fill="none"
+stroke="url(#bark)"
+stroke-width="24"
+stroke-linecap="round"/>
+
+<!-- Left branches -->
+<g fill="none" stroke="#49303b"
+stroke-linecap="round">
+
+    <path d="M165 340 Q115 280 100 215" stroke-width="16"/>
+    <path d="M110 260 Q65 225 45 165" stroke-width="11"/>
+    <path d="M135 285 Q90 280 40 290" stroke-width="9"/>
+
+</g>
+
+<!-- Right branches -->
+<g fill="none" stroke="#49303b"
+stroke-linecap="round">
+
+    <path d="M285 390 Q310 310 300 235" stroke-width="15"/>
+    <path d="M320 350 Q380 295 405 225" stroke-width="13"/>
+    <path d="M375 325 Q430 320 480 280" stroke-width="11"/>
+    <path d="M265 420 Q330 445 390 430" stroke-width="10"/>
+
+</g>
+
+<!-- Fine branches -->
+<g fill="none" stroke="#563441"
+stroke-width="5" stroke-linecap="round">
+
+    <path d="M100 215 Q70 170 85 115"/>
+    <path d="M45 165 Q20 130 15 95"/>
+    <path d="M300 235 Q280 190 300 145"/>
+    <path d="M405 225 Q440 185 450 130"/>
+    <path d="M480 280 Q495 245 500 205"/>
+    <path d="M390 430 Q430 405 455 370"/>
+    <path d="M200 460 Q165 410 145 385"/>
+
+</g>
+
+<!-- Blossom clusters across branches -->
+<g>
+
+    <use href="#cluster" x="20" y="100"/>
+    <use href="#cluster" x="85" y="145"/>
+    <use href="#cluster" x="150" y="100"/>
+    <use href="#cluster" x="215" y="135"/>
+
+    <use href="#cluster" x="280" y="105"/>
+    <use href="#cluster" x="350" y="135"/>
+    <use href="#cluster" x="420" y="115"/>
+    <use href="#cluster" x="470" y="180"/>
+
+    <use href="#cluster" x="85" y="230"/>
+    <use href="#cluster" x="145" y="265"/>
+    <use href="#cluster" x="300" y="225"/>
+    <use href="#cluster" x="375" y="245"/>
+
+    <use href="#cluster" x="450" y="290"/>
+    <use href="#cluster" x="310" y="310"/>
+    <use href="#cluster" x="200" y="190"/>
+
+</g>
+
+</svg>
