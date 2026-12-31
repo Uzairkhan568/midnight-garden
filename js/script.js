@@ -29,17 +29,24 @@ const heartReveal = document.getElementById("heartReveal");
 const finalLetter = document.getElementById("finalLetter");
 
 // ======================================
+// BACKGROUND MUSIC
+// ======================================
+
+const backgroundMusic = new Audio("./assets/piano.mp3");
+
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.30;
+
+// ======================================
 // CREATE STARS
 // ======================================
 
 for (let i = 0; i < 100; i++) {
     const star = document.createElement("div");
-
     star.classList.add("star");
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
     star.style.animationDelay = Math.random() * 3 + "s";
-
     starsContainer.appendChild(star);
 }
 
@@ -49,12 +56,10 @@ for (let i = 0; i < 100; i++) {
 
 for (let i = 0; i < 15; i++) {
     const firefly = document.createElement("div");
-
     firefly.classList.add("firefly");
     firefly.style.left = Math.random() * 100 + "%";
     firefly.style.top = Math.random() * 100 + "%";
     firefly.style.animationDelay = Math.random() * 5 + "s";
-
     firefliesContainer.appendChild(firefly);
 }
 
@@ -64,12 +69,10 @@ for (let i = 0; i < 15; i++) {
 
 for (let i = 0; i < 30; i++) {
     const petal = document.createElement("div");
-
     petal.classList.add("petal");
     petal.style.left = Math.random() * 100 + "%";
     petal.style.animationDuration = (6 + Math.random() * 8) + "s";
     petal.style.animationDelay = Math.random() * 10 + "s";
-
     petalsContainer.appendChild(petal);
 }
 
@@ -134,8 +137,8 @@ const flowers = [
 
 const discoveredFlowers = new Set();
 
-// Set the correct initial counter
-flowerCounter.textContent = `0 of ${flowers.length} flowers discovered`;
+flowerCounter.textContent =
+    `0 of ${flowers.length} flowers discovered`;
 
 // ======================================
 // CREATE FLOWERS
@@ -181,7 +184,6 @@ function openFlowerMessage(index, button) {
     const flower = flowers[index];
 
     discoveredFlowers.add(index);
-
     button.classList.add("discovered");
 
     messageFlower.textContent = flower.emoji;
@@ -201,7 +203,6 @@ function openFlowerMessage(index, button) {
 function closePopup() {
     messageOverlay.hidden = true;
 
-    // Check whether all 8 flowers have been discovered
     if (
         discoveredFlowers.size === flowers.length &&
         finalNote.hidden
@@ -213,13 +214,9 @@ function closePopup() {
     }
 }
 
-// Close button
 closeMessage.addEventListener("click", closePopup);
-
-// Back to garden button
 nextMessage.addEventListener("click", closePopup);
 
-// Close popup by clicking outside the message card
 messageOverlay.addEventListener("click", (event) => {
     if (event.target === messageOverlay) {
         closePopup();
@@ -227,12 +224,19 @@ messageOverlay.addEventListener("click", (event) => {
 });
 
 // ======================================
-// ENTER THE GARDEN
+// ENTER THE GARDEN + START MUSIC
 // ======================================
 
-enterButton.addEventListener("click", () => {
+enterButton.addEventListener("click", async () => {
     welcome.style.display = "none";
     gardenScene.hidden = false;
+
+    try {
+        await backgroundMusic.play();
+        console.log("Background music started.");
+    } catch (error) {
+        console.error("Music playback failed:", error);
+    }
 });
 
 // ======================================
